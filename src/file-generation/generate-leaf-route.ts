@@ -6,10 +6,7 @@ export function generateLeafRoute(node: LeafNode): {
   imports: Array<ImportDeclaration>;
   route: ObjectExpression;
 } {
-  const { imports, route } = generateEntryPointRoute(
-    node.id,
-    node.entryPointFilePath,
-  );
+  const { imports, route } = generateEntryPointRoute(node.id, node.entryPointFilePath);
 
   route.properties.push({
     type: "Property",

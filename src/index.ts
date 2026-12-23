@@ -43,10 +43,7 @@ export default function reactRouterRelayFs(options?: Options): Plugin {
       }
     },
 
-    async watchChange(
-      id: string,
-      { event }: { event: "create" | "update" | "delete" },
-    ) {
+    async watchChange(id: string, { event }: { event: "create" | "update" | "delete" }) {
       // Ignore update events, these don't require updating the file tree or
       // the generated routes file.
       if (event === "update") {
@@ -58,9 +55,7 @@ export default function reactRouterRelayFs(options?: Options): Plugin {
         return;
       }
 
-      const app = Object.entries(options.apps).find(([_, dir]) =>
-        id.startsWith(dir),
-      );
+      const app = Object.entries(options.apps).find(([_, dir]) => id.startsWith(dir));
       if (app != null) {
         const [appName, appDir] = app;
         // Get the relative path from the app directory

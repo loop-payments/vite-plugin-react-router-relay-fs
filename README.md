@@ -7,9 +7,9 @@ A vite plugin that will take care of generating [@loop-payments/react-router-rel
 Add the plugin to your vite config (e.g. `vite.config.mts`).
 
 ```ts
-import reactRouterRelayFs from '@loop-payments/vite-plugin-react-router-relay-fs';
-import react from '@vitejs/plugin-react';
-import relay from 'vite-plugin-relay';
+import reactRouterRelayFs from "@loop-payments/vite-plugin-react-router-relay-fs";
+import react from "@vitejs/plugin-react";
+import relay from "vite-plugin-relay";
 
 const config = {
   plugins: [
@@ -20,7 +20,7 @@ const config = {
         // Each entry will generate a distinct routes object based on the
         // corresponding directory. Each route tree is importable via a virtual
         // import, ex: "virtual:react-router-relay-fs/myAppName".
-        myAppName: path.resolve(__dirname, 'src/apps/myAppRoutes'),
+        myAppName: path.resolve(__dirname, "src/apps/myAppRoutes"),
       },
     }),
   ],
@@ -41,7 +41,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { useRelayEnvironment } from "react-relay";
 
 // The path needs to match the app name passed to the plugin's options
-import MY_ROUTES from 'virtual:react-router-relay-fs/myAppName';
+import MY_ROUTES from "virtual:react-router-relay-fs/myAppName";
 
 export default function MyRouter() {
   const environment = useRelayEnvironment();
@@ -78,7 +78,7 @@ There are currently two reserved file names:
 
 ### Basic routes
 
-The name of the file (except the `.entrypoint.ts` suffix) and the names of any parent directories will contribute to the path of the route. 
+The name of the file (except the `.entrypoint.ts` suffix) and the names of any parent directories will contribute to the path of the route.
 
 ```
 myAppRoutes/
@@ -88,10 +88,10 @@ myAppRoutes/
     └── trending.entrypoint.ts
 ```
 
-| URL | Matched Route |
-| - | - |
-| `/` | `/myAppRoutes/_index.entrypoint.ts` |
-| `/about` | `/myAppRoutes/about.entrypoint.ts` |
+| URL                  | Matched Route                                  |
+| -------------------- | ---------------------------------------------- |
+| `/`                  | `/myAppRoutes/_index.entrypoint.ts`            |
+| `/about`             | `/myAppRoutes/about.entrypoint.ts`             |
 | `/concerts/trending` | `/myAppRoutes/concerts/trending.entrypoint.ts` |
 
 ### Dynamic segments
@@ -107,13 +107,13 @@ myAppRoutes/
     └── trending.entrypoint.ts
 ```
 
-| URL | Matched Route |
-| - | - |
-| `/` | `/myAppRoutes/_index.entrypoint.ts` |
-| `/about` | `/myAppRoutes/about.entrypoint.ts` |
-| `/concerts/salt-lake-city` | `/myAppRoutes/concerts/$city.entrypoint.ts` |
-| `/concerts/san-diego` | `/myAppRoutes/concerts/$city.entrypoint.ts` |
-| `/concerts/trending` | `/myAppRoutes/concerts/trending.entrypoint.ts` |
+| URL                        | Matched Route                                  |
+| -------------------------- | ---------------------------------------------- |
+| `/`                        | `/myAppRoutes/_index.entrypoint.ts`            |
+| `/about`                   | `/myAppRoutes/about.entrypoint.ts`             |
+| `/concerts/salt-lake-city` | `/myAppRoutes/concerts/$city.entrypoint.ts`    |
+| `/concerts/san-diego`      | `/myAppRoutes/concerts/$city.entrypoint.ts`    |
+| `/concerts/trending`       | `/myAppRoutes/concerts/trending.entrypoint.ts` |
 
 ### Nested routes
 
@@ -129,18 +129,17 @@ myAppRoutes/
     └── trending.entrypoint.ts
 ```
 
-| URL | Matched Route | Layout |
-| - | - | - |
-| `/` | `/myAppRoutes/_index.entrypoint.ts` | none |
-| `/about` | `/myAppRoutes/about.entrypoint.ts` | none |
-| `/concerts/salt-lake-city` | `/myAppRoutes/concerts/$city.entrypoint.ts` | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
-| `/concerts/san-diego` | `/myAppRoutes/concerts/$city.entrypoint.ts` | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
-| `/concerts/trending` | `/myAppRoutes/concerts/trending.entrypoint.ts` | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
+| URL                        | Matched Route                                  | Layout                                        |
+| -------------------------- | ---------------------------------------------- | --------------------------------------------- |
+| `/`                        | `/myAppRoutes/_index.entrypoint.ts`            | none                                          |
+| `/about`                   | `/myAppRoutes/about.entrypoint.ts`             | none                                          |
+| `/concerts/salt-lake-city` | `/myAppRoutes/concerts/$city.entrypoint.ts`    | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
+| `/concerts/san-diego`      | `/myAppRoutes/concerts/$city.entrypoint.ts`    | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
+| `/concerts/trending`       | `/myAppRoutes/concerts/trending.entrypoint.ts` | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
 
 ### Nested layouts without nested URLs
 
 You can create pathless routes using an `_` prefix. This is the same convention as [@react-router/fs-routes](https://reactrouter.com/how-to/file-route-conventions#nested-layouts-without-nested-urls).
-
 
 ```
 myAppRoutes/
@@ -156,15 +155,15 @@ myAppRoutes/
     └── trending.entrypoint.ts
 ```
 
-| URL | Matched Route | Layout |
-| - | - | - |
-| `/` | `/myAppRoutes/_index.entrypoint.ts` | none |
-| `/about` | `/myAppRoutes/about.entrypoint.ts` | none |
-| `/login` | `/myAppRoutes/_auth/login.entrypoint.ts` | `/myAppRoutes/_auth/_layout.entrypoint.ts` |
-| `/register` | `/myAppRoutes/_auth/register.entrypoint.ts` | `/myAppRoutes/_auth/_layout.entrypoint.ts` |
-| `/concerts/salt-lake-city` | `/myAppRoutes/concerts/$city.entrypoint.ts` | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
-| `/concerts/san-diego` | `/myAppRoutes/concerts/$city.entrypoint.ts` | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
-| `/concerts/trending` | `/myAppRoutes/concerts/trending.entrypoint.ts` | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
+| URL                        | Matched Route                                  | Layout                                        |
+| -------------------------- | ---------------------------------------------- | --------------------------------------------- |
+| `/`                        | `/myAppRoutes/_index.entrypoint.ts`            | none                                          |
+| `/about`                   | `/myAppRoutes/about.entrypoint.ts`             | none                                          |
+| `/login`                   | `/myAppRoutes/_auth/login.entrypoint.ts`       | `/myAppRoutes/_auth/_layout.entrypoint.ts`    |
+| `/register`                | `/myAppRoutes/_auth/register.entrypoint.ts`    | `/myAppRoutes/_auth/_layout.entrypoint.ts`    |
+| `/concerts/salt-lake-city` | `/myAppRoutes/concerts/$city.entrypoint.ts`    | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
+| `/concerts/san-diego`      | `/myAppRoutes/concerts/$city.entrypoint.ts`    | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
+| `/concerts/trending`       | `/myAppRoutes/concerts/trending.entrypoint.ts` | `/myAppRoutes/concerts/_layout.entrypoint.ts` |
 
 ### Optional segments
 
@@ -178,13 +177,13 @@ myAppRoutes/
     └── categories.entrypoint.ts
 ```
 
-| URL | Matched Route |
-| - | - |
-| `/` | `/myAppRoutes/($lang)/_index.entrypoint.ts` |
-| `/categories` | `/myAppRoutes/($lang)/categories.entrypoint.ts` |
-| `/en/categories` | `/myAppRoutes/($lang)/categories.entrypoint.ts` |
-| `/fr/categories` | `/myAppRoutes/($lang)/categories.entrypoint.ts` |
-| `/american-flag-speedo` | `/myAppRoutes/($lang)/_index.entrypoint.ts` |
+| URL                        | Matched Route                                   |
+| -------------------------- | ----------------------------------------------- |
+| `/`                        | `/myAppRoutes/($lang)/_index.entrypoint.ts`     |
+| `/categories`              | `/myAppRoutes/($lang)/categories.entrypoint.ts` |
+| `/en/categories`           | `/myAppRoutes/($lang)/categories.entrypoint.ts` |
+| `/fr/categories`           | `/myAppRoutes/($lang)/categories.entrypoint.ts` |
+| `/american-flag-speedo`    | `/myAppRoutes/($lang)/_index.entrypoint.ts`     |
 | `/en/american-flag-speedo` | `/myAppRoutes/($lang)/$productId.entrypoint.ts` |
 | `/fr/american-flag-speedo` | `/myAppRoutes/($lang)/$productId.entrypoint.ts` |
 
@@ -203,12 +202,12 @@ myAppRoutes/
     └── $.entrypoint.ts
 ```
 
-| URL | Matched Route |
-| - | - |
-| `/` | `/myAppRoutes/_index.entrypoint.ts` |
-| `/about` | `/myAppRoutes/about.entrypoint.ts` |
-| `/beef/and/cheese` | `/myAppRoutes/$.entrypoint.ts` |
-| `/files` | `/myAppRoutes/files/$.entrypoint.ts` |
-| `/files/talks/react-conf_old.pdf` | `/myAppRoutes/files/$.entrypoint.ts` |
-| `/files/talks/react-conf_final.pdf` | `/myAppRoutes/files/$.entrypoint.ts` |
+| URL                                          | Matched Route                        |
+| -------------------------------------------- | ------------------------------------ |
+| `/`                                          | `/myAppRoutes/_index.entrypoint.ts`  |
+| `/about`                                     | `/myAppRoutes/about.entrypoint.ts`   |
+| `/beef/and/cheese`                           | `/myAppRoutes/$.entrypoint.ts`       |
+| `/files`                                     | `/myAppRoutes/files/$.entrypoint.ts` |
+| `/files/talks/react-conf_old.pdf`            | `/myAppRoutes/files/$.entrypoint.ts` |
+| `/files/talks/react-conf_final.pdf`          | `/myAppRoutes/files/$.entrypoint.ts` |
 | `/files/talks/react-conf-FINAL-MAY_2024.pdf` | `/myAppRoutes/files/$.entrypoint.ts` |

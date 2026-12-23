@@ -2,41 +2,40 @@
   "name": "@loop-payments/vite-plugin-react-router-relay-fs",
   "version": "0.0.3",
   "description": "FS based route definitions for react-router using relay entrypoints",
-  "main": "dist/index.js",
-  "files": [
-    "dist"
+  "keywords": [
+    "react-router",
+    "relay"
   ],
+  "homepage": "https://github.com/loop-payments/vite-plugin-react-router-relay-fs#readme",
+  "bugs": {
+    "url": "https://github.com/loop-payments/vite-plugin-react-router-relay-fs/issues"
+  },
+  "license": "MIT",
+  "author": "engineering@loop.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loop-payments/vite-plugin-react-router-relay-fs.git"
+  },
   "bin": {
     "write-routes-to-file": "./dist/bin/write-routes-to-file.js"
   },
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "main": "dist/index.js",
   "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc -p build.tsconfig.json",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
   },
-  "author": "engineering@loop.com",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/loop-payments/vite-plugin-react-router-relay-fs.git"
+  "dependencies": {
+    "astring": "^1.9.0"
   },
-  "publishConfig": {
-    "access": "public"
-  },
-  "keywords": [
-    "relay",
-    "react-router"
-  ],
-  "bugs": {
-    "url": "https://github.com/loop-payments/vite-plugin-react-router-relay-fs/issues"
-  },
-  "homepage": "https://github.com/loop-payments/vite-plugin-react-router-relay-fs#readme",
-  "peerDependencies": {
-    "react-router-dom": ">=6.4.0"
-  },
-  "packageManager": "pnpm@12.30.1",
   "devDependencies": {
     "@rollup/pluginutils": "^5.6.1",
     "@types/estree": "^1.0.11",
@@ -46,7 +45,8 @@
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
   },
-  "dependencies": {
-    "astring": "^1.9.0"
-  }
+  "peerDependencies": {
+    "react-router-dom": ">=6.4.0"
+  },
+  "packageManager": "pnpm@12.30.1"
 }

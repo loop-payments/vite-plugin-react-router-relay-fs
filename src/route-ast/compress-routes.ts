@@ -17,14 +17,9 @@ export function compressRoutes(directory: DirectoryNode): DirectoryNode {
         }
         // No index or layout in the child directory, we can compress it by
         // moving all of its children up a level.
-        if (
-          compressedDirectory.index == null &&
-          compressedDirectory.layout == null
-        ) {
+        if (compressedDirectory.index == null && compressedDirectory.layout == null) {
           for (const grandchild of compressedDirectory.children) {
-            const path = [child.path, grandchild.path]
-              .filter(Boolean)
-              .join("/");
+            const path = [child.path, grandchild.path].filter(Boolean).join("/");
 
             children.push({
               ...grandchild,
