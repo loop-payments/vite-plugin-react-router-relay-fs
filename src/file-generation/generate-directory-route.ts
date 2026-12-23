@@ -11,8 +11,7 @@ export function generateDirectoryRoute(node: DirectoryNode): {
   const children: Array<ObjectExpression> = [];
 
   for (const child of node.children) {
-    const { imports: childImports, route: childRoute } =
-      generateRouteObject(child);
+    const { imports: childImports, route: childRoute } = generateRouteObject(child);
     imports.push(...childImports);
     children.push(childRoute);
   }
@@ -43,8 +42,10 @@ export function generateDirectoryRoute(node: DirectoryNode): {
 
   let route: ObjectExpression;
   if (node.layout != null) {
-    const { imports: layoutImports, route: layoutRoute } =
-      generateEntryPointRoute(node.layout.id, node.layout.entrypointFilePath);
+    const { imports: layoutImports, route: layoutRoute } = generateEntryPointRoute(
+      node.layout.id,
+      node.layout.entrypointFilePath,
+    );
     imports.push(...layoutImports);
     route = layoutRoute;
   } else {

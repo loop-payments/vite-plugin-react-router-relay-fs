@@ -4,20 +4,21 @@ on:
     types: [published]
 jobs:
   build:
+    permissions:
+      contents: read
+      # Lets pnpm exchange the job's OIDC token for a short-lived npm token
+      # (trusted publishing). Configure the trusted publisher on npmjs.com.
+      id-token: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           package-manager-cache: false
-          node-version: 24
-          registry-url: "https://registry.npmjs.org"
-          scope: "@loop-payments"
-      - run: corepack enable
-      - run: yarn install --immutable
+          node-version: 26
+      - run: npm install -g corepack@0.37.0 && corepack enable
+      - run: pnpm install --frozen-lockfile
       - name: Build
-        run: yarn build
+        run: pnpm build
       - name: Publish
-        run: yarn npm publish
-        env:
-          YARN_NPM_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: pnpm publish --no-git-checks

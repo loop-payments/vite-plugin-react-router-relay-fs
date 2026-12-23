@@ -3,9 +3,7 @@ import { DirectoryNode } from "./ast-types.ts";
 /**
  * Transform the directory AST by recursively removing all empty directory nodes.
  */
-export function removeEmptyNodes(
-  directory: DirectoryNode,
-): DirectoryNode | undefined {
+export function removeEmptyNodes(directory: DirectoryNode): DirectoryNode | undefined {
   const children = [];
   let modified = false;
   for (const child of directory.children) {
@@ -26,11 +24,7 @@ export function removeEmptyNodes(
 
   // If there are no remaining children, and there is no layout or index we
   // can remove the directory node.
-  if (
-    children.length === 0 &&
-    directory.layout == null &&
-    directory.index == null
-  ) {
+  if (children.length === 0 && directory.layout == null && directory.index == null) {
     return undefined;
   }
 

@@ -2,46 +2,51 @@
   "name": "@loop-payments/vite-plugin-react-router-relay-fs",
   "version": "0.0.3",
   "description": "FS based route definitions for react-router using relay entrypoints",
-  "main": "dist/index.js",
-  "files": [
-    "dist"
+  "keywords": [
+    "react-router",
+    "relay"
   ],
-  "bin": {
-    "write-routes-to-file": "./dist/bin/write-routes-to-file.js"
+  "homepage": "https://github.com/loop-payments/vite-plugin-react-router-relay-fs#readme",
+  "bugs": {
+    "url": "https://github.com/loop-payments/vite-plugin-react-router-relay-fs/issues"
   },
-  "type": "module",
-  "types": "./dist/index.d.ts",
-  "scripts": {
-    "build": "tsc -p build.tsconfig.json"
-  },
-  "author": "engineering@loop.com",
   "license": "MIT",
+  "author": "engineering@loop.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/loop-payments/vite-plugin-react-router-relay-fs.git"
   },
-  "keywords": [
-    "relay",
-    "react-router"
+  "bin": {
+    "write-routes-to-file": "./dist/bin/write-routes-to-file.js"
+  },
+  "files": [
+    "dist"
   ],
-  "bugs": {
-    "url": "https://github.com/loop-payments/vite-plugin-react-router-relay-fs/issues"
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
   },
-  "homepage": "https://github.com/loop-payments/vite-plugin-react-router-relay-fs#readme",
-  "peerDependencies": {
-    "react-router-dom": ">=6.4.0"
-  },
-  "packageManager": "yarn@4.7.0",
-  "devDependencies": {
-    "@rollup/pluginutils": "^5.1.4",
-    "@types/estree": "^1.0.7",
-    "@types/node": "^22.13.14",
-    "prettier": "^3.5.3",
-    "react-router-dom": "^7.4.1",
-    "typescript": "^5.8.2",
-    "vite": "^6.2.4"
+  "scripts": {
+    "build": "tsc -p build.tsconfig.json",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "astring": "^1.9.0"
-  }
+  },
+  "devDependencies": {
+    "@rollup/pluginutils": "^5.6.1",
+    "@types/estree": "^1.0.11",
+    "@types/node": "^26.6.12",
+    "oxfmt": "^0.84.0",
+    "react-router-dom": "^7.18.8",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "peerDependencies": {
+    "react-router-dom": ">=6.4.0"
+  },
+  "packageManager": "pnpm@12.30.1"
 }
