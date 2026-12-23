@@ -1,6 +1,6 @@
 {
   "name": "@loop-payments/vite-plugin-react-router-relay-fs",
-  "version": "0.0.3",
+  "version": "1.0.0",
   "description": "FS based route definitions for react-router using relay entrypoints",
   "keywords": [
     "react-router",
