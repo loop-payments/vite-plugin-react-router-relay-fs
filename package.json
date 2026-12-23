@@ -20,6 +20,9 @@
     "type": "git",
     "url": "git+https://github.com/loop-payments/vite-plugin-react-router-relay-fs.git"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "relay",
     "react-router"
